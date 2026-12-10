@@ -95,9 +95,10 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => 'prefer',
-            'options' => [
-                PDO::ATTR_EMULATE_PREPARES => env('DB_EMULATE_PREPARES', false),
-            ],
+            // Bind parameters on Postgres without named prepared statements in PgBouncer.
+            'options' => env('DB_DISABLE_PREPARES', false) && extension_loaded('pdo_pgsql')
+                ? [Pdo\Pgsql::ATTR_DISABLE_PREPARES => true]
+                : [],
         ],
 
         'sqlsrv' => [
