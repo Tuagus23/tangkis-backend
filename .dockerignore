@@ -1,0 +1,15 @@
+.git
+.vercel
+.env
+.env.*
+auth.json
+bootstrap/cache/*.php
+database/*.sqlite*
+node_modules
+public/build
+public/hot
+storage/*.key
+storage/framework/*/*
+storage/logs/*
+tests
+vendor
