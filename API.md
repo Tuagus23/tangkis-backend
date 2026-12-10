@@ -4,7 +4,7 @@ Base URL lokal:
 
 `http://127.0.0.1:8000/api/v1`
 
-Base URL staging akan diberikan Railway setelah domain dibuat.
+Base URL Vercel adalah `https://tangkis-backend.vercel.app/api/v1`.
 
 ## GET /health
 
@@ -35,17 +35,21 @@ Response:
     "Minta kode OTP/PIN",
     "Desakan waktu"
   ],
-  "waktu": "2026-10-07T11:00:00+00:00"
+  "waktu": "2026-10-07T11:00:00+00:00",
+  "perangkat": { "installation_id": "contoh-perangkat-uji" },
+  "aplikasi": { "app_name": "Tangkis" }
 }
 ```
 
 ## GET /detections
 
-Optional query:
+Permintaan baca memerlukan autentikasi. Dasbor admin tersedia di `/monitoring` setelah login.
+
+Parameter opsional:
 
 - `limit=1..100`
 - `category=NORMAL|PENIPUAN|PROMO`
 
 ## GET /stats
 
-Response contains shared totals for all detected messages currently stored in staging.
+Permintaan ini memerlukan autentikasi dan mengembalikan rekap kategori untuk database yang aktif.
