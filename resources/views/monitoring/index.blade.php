@@ -334,8 +334,11 @@
                         <td class="nowrap"><span data-time="{{ $item['waktu_deteksi'] }}">{{ $item['waktu_deteksi'] }}</span></td>
                         <td>
                             @if($dev)
-                                <div>{{ $dev['manufacturer'] }} {{ $dev['model'] }}</div>
-                                <div class="sub">Android {{ $dev['android_version'] }}@if($app) · {{ $app['app_name'] }} v{{ $app['version_name'] }}@endif</div>
+                                @if(!empty($dev['manufacturer']) || !empty($dev['model']))
+                                    <div>{{ $dev['manufacturer'] }} {{ $dev['model'] }}</div>
+                                @endif
+                                <div class="sub" title="{{ $dev['installation_id'] }}">ID {{ \Illuminate\Support\Str::limit($dev['installation_id'], 12) }}</div>
+                                <div class="sub">@if(!empty($dev['android_version'])) Android {{ $dev['android_version'] }} @endif @if($app && !empty($app['app_name'])) {{ $app['app_name'] }} v{{ $app['version_name'] }} @endif</div>
                             @else
                                 <span class="nil">—</span>
                             @endif
@@ -350,10 +353,16 @@
                         </td>
                         <td>
                             @if($perm === true)
-                                <div>Diizinkan</div>
-                                <div class="sub">± {{ $loc['accuracy_m'] }} m</div>
+                                @if($loc['latitude'] !== null && $loc['longitude'] !== null)
+                                    <div>Koordinat tersedia</div>
+                                    @if($loc['accuracy_m'] !== null)
+                                        <div class="sub">± {{ $loc['accuracy_m'] }} m</div>
+                                    @endif
+                                @else
+                                    <div class="muted">Koordinat belum tersedia</div>
+                                @endif
                             @elseif($perm === false)
-                                <div class="muted">Ditolak</div>
+                                <div class="muted">Lokasi tidak dibagikan</div>
                             @else
                                 <span class="nil">—</span>
                             @endif
