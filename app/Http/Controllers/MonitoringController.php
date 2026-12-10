@@ -130,13 +130,7 @@ class MonitoringController extends Controller
                 'is_emulator' => (bool) $device->is_emulator,
             ] : null,
 
-            'aplikasi' => $device ? [
-                'app_name' => $device->app_name,
-                'package_name' => $device->package_name,
-                'version_name' => $device->version_name,
-                'version_code' => $device->version_code,
-                'build_type' => $device->build_type,
-            ] : null,
+            'aplikasi' => $device?->appToApiArray(),
 
             'jaringan' => [
                 'connection_type' => $detection->network_type,
